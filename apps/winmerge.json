@@ -1,0 +1,19 @@
+{
+  "name": "WinMerge",
+  "description": "Compares and merges files and folders",
+  "homepage": "https://winmerge.org",
+  "target_dir": "WinMerge",
+  "executable": "WinMergeU.exe",
+  "version_check": {
+    "type": "github_release",
+    "repo": "WinMerge/winmerge",
+    "asset_pattern": {
+      "x64": "^winmerge-[0-9.]+-x64-exe\\.zip$",
+      "arm64": "^winmerge-[0-9.]+-ARM64-exe\\.zip$"
+    }
+  },
+  "package": {
+    "type": "zip",
+    "extract_subpath": "WinMerge"
+  }
+}
