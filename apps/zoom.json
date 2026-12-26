@@ -1,0 +1,21 @@
+{
+  "name": "Zoom Workplace",
+  "description": "Video meetings, chat and phone",
+  "homepage": "https://www.zoom.com",
+  "requires_ppm": "0.3.0",
+  "target_dir": "Zoom",
+  "executable": "Zoom.exe",
+  "version_check": {
+    "type": "json_api",
+    "url": "https://zoom.us/rest/download?os=win",
+    "version_key": {
+      "x64": "/result/downloadVO/zoomX64/version",
+      "arm64": "/result/downloadVO/zoomArm64/version"
+    },
+    "url_template": "https://cdn.zoom.us/prod/{version}/{arch}/ZoomInstallerFull.exe"
+  },
+  "package": {
+    "type": "nsis_7z",
+    "inner_archive": "ZoomFull.cab"
+  }
+}
