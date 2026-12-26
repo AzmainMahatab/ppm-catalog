@@ -1,0 +1,4 @@
+{
+  "gh": "--version",
+  "powershell": "-NoProfile|-File|{probes}/folder_report.ps1"
+}

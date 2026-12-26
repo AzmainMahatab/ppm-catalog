@@ -1,0 +1,18 @@
+{
+  "name": "GitHub CLI",
+  "description": "GitHub from the command line",
+  "homepage": "https://cli.github.com",
+  "target_dir": "GitHubCLI",
+  "executable": "bin/gh.exe",
+  "version_check": {
+    "type": "github_release",
+    "repo": "cli/cli",
+    "asset_pattern": {
+      "x64": "_windows_amd64\\.zip$",
+      "arm64": "_windows_arm64\\.zip$"
+    }
+  },
+  "package": {
+    "type": "zip"
+  }
+}

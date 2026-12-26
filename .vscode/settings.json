@@ -1,0 +1,10 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/apps/*.json"],
+      "schema": {
+        "$ref": "https://raw.githubusercontent.com/AzmainMahatab/ppm/main/manifests/apps.schema.json#/$defs/AppDefinition"
+      }
+    }
+  ]
+}

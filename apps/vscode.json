@@ -1,0 +1,16 @@
+{
+  "name": "Visual Studio Code",
+  "description": "Code editor from Microsoft",
+  "homepage": "https://code.visualstudio.com",
+  "target_dir": "VSCode",
+  "executable": "Code.exe",
+  "version_check": {
+    "type": "json_api",
+    "url": "https://update.code.visualstudio.com/api/update/win32-{arch}-archive/stable/latest",
+    "version_key": "/productVersion",
+    "url_key": "/url"
+  },
+  "package": {
+    "type": "zip"
+  }
+}

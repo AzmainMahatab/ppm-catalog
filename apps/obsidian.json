@@ -1,0 +1,15 @@
+{
+  "name": "Obsidian",
+  "description": "Markdown note-taking and knowledge base",
+  "homepage": "https://obsidian.md",
+  "target_dir": "Obsidian",
+  "executable": "Obsidian.exe",
+  "version_check": {
+    "type": "github_release",
+    "repo": "obsidianmd/obsidian-releases",
+    "asset_pattern": "^Obsidian-[0-9.]+\\.exe$"
+  },
+  "package": {
+    "type": "nsis_7z"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "PuTTY",
+  "description": "SSH and Telnet client",
+  "homepage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+  "target_dir": "PuTTY",
+  "executable": "PUTTY.EXE",
+  "version_check": {
+    "type": "regex_url",
+    "url": "https://the.earth.li/~sgtatham/putty/latest/w64/",
+    "regex": "putty-64bit-([0-9.]+)-installer\\.msi",
+    "url_template": {
+      "x64": "https://the.earth.li/~sgtatham/putty/{version}/w64/putty.zip",
+      "arm64": "https://the.earth.li/~sgtatham/putty/{version}/wa64/putty.zip"
+    }
+  },
+  "package": {
+    "type": "zip"
+  }
+}

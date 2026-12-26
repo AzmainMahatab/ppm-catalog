@@ -1,0 +1,20 @@
+{
+  "name": "Paint.NET",
+  "description": "Image and photo editor",
+  "homepage": "https://www.getpaint.net",
+  "target_dir": "Paint.NET",
+  "executable": "paintdotnet.exe",
+  "version_check": {
+    "type": "github_release",
+    "repo": "paintdotnet/release",
+    "asset_pattern": "\\.portable\\.{arch}\\.zip$"
+  },
+  "package": {
+    "type": "zip"
+  },
+  "post_install": {
+    "remove_files": [
+      "PaintDotNet.Configuration.json"
+    ]
+  }
+}

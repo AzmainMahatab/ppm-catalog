@@ -1,0 +1,19 @@
+{
+  "name": "VLC media player",
+  "description": "Plays most video and audio formats",
+  "homepage": "https://www.videolan.org/vlc/",
+  "target_dir": "VLC",
+  "executable": "vlc.exe",
+  "version_check": {
+    "type": "regex_url",
+    "url": "https://download.videolan.org/pub/videolan/vlc/last/",
+    "regex": "vlc-([0-9.]+)\\.tar\\.xz",
+    "url_template": {
+      "x64": "https://download.videolan.org/pub/videolan/vlc/{version}/win64/vlc-{version}-win64.zip",
+      "arm64": "https://download.videolan.org/pub/videolan/vlc/{version}/winarm64/vlc-{version}-winarm64.zip"
+    }
+  },
+  "package": {
+    "type": "zip"
+  }
+}

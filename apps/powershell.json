@@ -1,0 +1,15 @@
+{
+  "name": "PowerShell 7",
+  "description": "Cross-platform shell and scripting language",
+  "homepage": "https://github.com/PowerShell/PowerShell",
+  "target_dir": "PowerShell",
+  "executable": "pwsh.exe",
+  "version_check": {
+    "type": "github_release",
+    "repo": "PowerShell/PowerShell",
+    "asset_pattern": "-win-{arch}\\.zip$"
+  },
+  "package": {
+    "type": "zip"
+  }
+}

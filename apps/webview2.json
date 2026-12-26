@@ -1,0 +1,20 @@
+{
+  "name": "Microsoft Edge WebView2 Runtime (Fixed Version)",
+  "description": "Embedded WebView2 browser runtime for host-independent portable execution",
+  "homepage": "https://developer.microsoft.com/en-us/microsoft-edge/webview2/",
+  "target_dir": "WebView2",
+  "executable": "msedgewebview2.exe",
+  "version_check": {
+    "type": "regex_url",
+    "url": "https://developer.microsoft.com/en-us/microsoft-edge/webview2/",
+    "regex": "https:[^\"'\\s]+?Microsoft\\.WebView2\\.FixedVersionRuntime\\.([0-9\\.]+)\\.{arch}\\.cab",
+    "url_template": "{url}"
+  },
+  "package": {
+    "type": "cab"
+  },
+  "global_env": {
+    "WEBVIEW2_USER_DATA_FOLDER": "{root}/Home/AppData/WebViewData",
+    "WEBVIEW2_BROWSER_EXECUTABLE_FOLDER": "{root}/Apps/{arch}/WebView2"
+  }
+}

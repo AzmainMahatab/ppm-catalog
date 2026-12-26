@@ -1,0 +1,23 @@
+{
+  "name": "ShareX",
+  "description": "Screen capture, annotation and file sharing",
+  "homepage": "https://getsharex.com",
+  "target_dir": "ShareX",
+  "executable": "ShareX.exe",
+  "supported_arch": [
+    "x64"
+  ],
+  "version_check": {
+    "type": "github_release",
+    "repo": "ShareX/ShareX",
+    "asset_pattern": "-portable-{arch}\\.zip$"
+  },
+  "package": {
+    "type": "zip"
+  },
+  "post_install": {
+    "remove_files": [
+      "Portable"
+    ]
+  }
+}

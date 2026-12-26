@@ -1,0 +1,19 @@
+{
+  "name": "Google Antigravity IDE",
+  "description": "Next-generation agentic AI development environment",
+  "homepage": "https://antigravity.google.com",
+  "target_dir": "Antigravity",
+  "executable": "Antigravity.exe",
+  "version_check": {
+    "type": "electron_manifest",
+    "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-{arch}-win.yml"
+  },
+  "package": {
+    "type": "nsis_7z"
+  },
+  "post_install": {
+    "remove_files": [
+      "resources/app-update.yml"
+    ]
+  }
+}

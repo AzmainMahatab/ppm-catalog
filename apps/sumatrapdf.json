@@ -1,0 +1,23 @@
+{
+  "name": "SumatraPDF",
+  "description": "Fast PDF, ePub and comic book reader",
+  "homepage": "https://www.sumatrapdfreader.org",
+  "target_dir": "SumatraPDF",
+  "executable": "SumatraPDF.exe",
+  "default_args": [
+    "-appdata",
+    "{home}/AppData/Local/SumatraPDF"
+  ],
+  "version_check": {
+    "type": "regex_url",
+    "url": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+    "regex": "/dl/rel/([0-9.]+)/SumatraPDF-",
+    "url_template": {
+      "x64": "https://www.sumatrapdfreader.org/dl/rel/{version}/SumatraPDF-{version}-64.exe",
+      "arm64": "https://www.sumatrapdfreader.org/dl/rel/{version}/SumatraPDF-{version}-arm64.exe"
+    }
+  },
+  "package": {
+    "type": "binary"
+  }
+}

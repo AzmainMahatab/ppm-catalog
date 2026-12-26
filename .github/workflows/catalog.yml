@@ -1,0 +1,148 @@
+name: Catalog
+
+# Every change is checked, and each changed application is installed and run on x64 and ARM64. A
+# change on main that passes is signed and published, and ppm downloads it from there.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # New releases of the applications can break an entry nobody touched.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      every_app:
+        description: Run every application, not only the changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  # The entries without `requires_ppm` must be readable by this ppm and every later one.
+  OLDEST_PPM: v0.2.0
+  PPM_REPO: AzmainMahatab/ppm
+
+jobs:
+  check:
+    name: Check Entries
+    runs-on: windows-latest
+    outputs:
+      matrix: ${{ steps.changed.outputs.matrix }}
+      any: ${{ steps.changed.outputs.any }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Check every rule
+        run: |
+          published=()
+          if [ -n "$(gh release list --limit 1)" ]; then
+            gh release download --pattern catalog-v1.json --dir published
+            published=(--published published/catalog-v1.json)
+          fi
+          python tools/catalog.py check "${published[@]}"
+
+      - name: Read them with the oldest ppm in use
+        run: |
+          gh release download "$OLDEST_PPM" --repo "$PPM_REPO" --pattern '*-windows-x64-cli.zip' --output ppm.zip
+          7z x -oportable ppm.zip
+          python tools/catalog.py own-list portable/.ppm/apps.json --for-every-ppm
+          cd portable && ./ppm.exe validate
+
+      - name: List the changed applications
+        id: changed
+        env:
+          EVERY_APP: ${{ github.event_name == 'schedule' || inputs.every_app }}
+        run: |
+          published=()
+          if [ "$EVERY_APP" != true ] && [ -d published ]; then
+            published=(--published published/catalog-v1.json)
+          fi
+          matrix=$(python tools/catalog.py matrix "${published[@]}")
+          echo "$matrix"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "any=$([ "$matrix" = '{"include": []}' ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+
+  application:
+    name: ${{ matrix.app }} (${{ matrix.arch }})
+    needs: check
+    if: needs.check.outputs.any == 'true'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.check.outputs.matrix) }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          path: catalog
+
+      # The test starts an application under ppm and looks inside its processes, so ppm owns it.
+      - name: Checkout ppm's application test
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PPM_REPO }}
+          # Empty for its main branch. Set the variable to try a change of the test itself.
+          ref: ${{ vars.PPM_REF }}
+          path: ppm
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Download the latest ppm
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo "$PPM_REPO" --pattern '*-windows-${{ matrix.arch }}-cli.zip' --output ppm.zip
+          gh attestation verify ppm.zip --repo "$PPM_REPO"
+          7z x -oportable ppm.zip
+
+      - name: Install, run and inspect
+        shell: pwsh
+        env:
+          # Why: runners share network addresses, and GitHub limits requests without a token by address.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./ppm/.github/scripts/run-catalog-app.ps1 -App ${{ matrix.app }} -Catalog catalog -Root portable -Out report
+
+      - name: Upload Report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.app }}-${{ matrix.arch }}
+          path: |
+            report
+            portable/.ppm/logs
+
+  publish:
+    name: Sign & Publish
+    needs: [check, application]
+    # A change that touches no application skips their job and is still published where it matters,
+    # such as a removed entry.
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+      && needs.check.result == 'success'
+      && (needs.application.result == 'success' || needs.application.result == 'skipped')
+    runs-on: ubuntu-latest
+    # Holds the signing key and gives it to the main branch only.
+    environment: publish
+    concurrency: publish
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Sign and publish what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: ./tools/publish.sh
