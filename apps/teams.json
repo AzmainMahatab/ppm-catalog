@@ -1,0 +1,20 @@
+{
+  "name": "Microsoft Teams",
+  "description": "Chat, meetings and calls from Microsoft",
+  "homepage": "https://www.microsoft.com/microsoft-teams",
+  "requires_ppm": "0.3.0",
+  "target_dir": "Teams",
+  "executable": "ms-teams.exe",
+  "dependencies": [
+    "webview2"
+  ],
+  "version_check": {
+    "type": "json_api",
+    "url": "https://config.teams.microsoft.com/config/v1/MicrosoftTeams/50_1.0.0.0?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds",
+    "version_key": "/BuildSettings/WebView2PreAuth/{arch}/latestVersion",
+    "url_key": "/BuildSettings/WebView2PreAuth/{arch}/buildLink"
+  },
+  "package": {
+    "type": "zip"
+  }
+}
