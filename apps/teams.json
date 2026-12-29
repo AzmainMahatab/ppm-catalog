@@ -2,7 +2,7 @@
   "name": "Microsoft Teams",
   "description": "Chat, meetings and calls from Microsoft",
   "homepage": "https://www.microsoft.com/microsoft-teams",
-  "requires_ppm": "0.3.0",
+  "requires_ppm": "0.4.0",
   "target_dir": "Teams",
   "executable": "ms-teams.exe",
   "dependencies": [

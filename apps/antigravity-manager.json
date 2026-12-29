@@ -2,6 +2,7 @@
   "name": "Antigravity Tools Manager",
   "description": "Central management console for Antigravity tools and local runtime dependencies",
   "homepage": "https://github.com/lbjlaq/Antigravity-Manager",
+  "requires_ppm": "0.4.0",
   "target_dir": "AntigravityManager",
   "executable": "antigravity-tools.exe",
   "supported_arch": [

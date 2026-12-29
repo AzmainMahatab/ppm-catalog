@@ -44,6 +44,11 @@ def read_published(path: Path | None) -> dict[str, Any]:
     return json.loads(json.loads(path.read_text(encoding="utf-8"))["catalog"])
 
 
+def is_runtime(entry: Entry) -> bool:
+    """Whether it is there for other applications to use, not to be opened. ppm finds one by its folder."""
+    return "executable" not in entry
+
+
 def problems(entries: Entries, published: Entries) -> list[str]:
     found: list[str] = []
     folders: dict[str, str] = {}
@@ -60,23 +65,25 @@ def problems(entries: Entries, published: Entries) -> list[str]:
             found.append(f"{app_id}: uses the same target_dir as {folders[folder]}")
         folders[folder] = app_id
         found += [
-            f"{app_id}: {name} may not change from '{published[app_id][name]}' to '{entry.get(name)}', "
+            f"{app_id}: {name} may not change from '{published[app_id].get(name)}' to '{entry.get(name)}', "
             "because ppm would no longer find it where it is installed"
             for name in FIXED_FIELDS
-            if app_id in published and entry.get(name) != published[app_id][name]
+            if app_id in published
+            and entry.get(name) != published[app_id].get(name)
+            and not (name == "executable" and is_runtime(entry))
         ]
     return found
 
 
 def matrix(entries: Entries, published: Entries) -> dict[str, list[dict[str, str]]]:
     """Every application to run, on each architecture it supports: the changed ones, and those that
-    need a changed one. An entry with `global_env` is an engine others use, not one to run."""
+    need a changed one."""
     changed = {app_id for app_id, entry in entries.items() if entry != published.get(app_id)}
     return {
         "include": [
             {"app": app_id, "arch": arch, "runner": RUNNERS[arch]}
             for app_id, entry in entries.items()
-            if not entry.get("global_env") and changed & {app_id, *(entry.get("dependencies") or [])}
+            if not is_runtime(entry) and changed & {app_id, *(entry.get("dependencies") or [])}
             for arch in entry.get("supported_arch") or RUNNERS
         ]
     }
