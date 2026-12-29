@@ -2,8 +2,14 @@
   "name": "Visual Studio Code",
   "description": "Code editor from Microsoft",
   "homepage": "https://code.visualstudio.com",
+  "requires_ppm": "0.5.0",
   "target_dir": "VSCode",
   "executable": "Code.exe",
+  "provides": {
+    "commands": {
+      "code": "bin/code.cmd"
+    }
+  },
   "version_check": {
     "type": "json_api",
     "url": "https://update.code.visualstudio.com/api/update/win32-{arch}-archive/stable/latest",

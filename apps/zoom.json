@@ -2,9 +2,16 @@
   "name": "Zoom Workplace",
   "description": "Video meetings, chat and phone",
   "homepage": "https://www.zoom.com",
-  "requires_ppm": "0.3.0",
+  "requires_ppm": "0.5.0",
   "target_dir": "Zoom",
   "executable": "Zoom.exe",
+  "provides": {
+    "opens": {
+      "zoommtg": [
+        "--url={target}"
+      ]
+    }
+  },
   "version_check": {
     "type": "json_api",
     "url": "https://zoom.us/rest/download?os=win",

@@ -8,6 +8,11 @@
   "dependencies": [
     "webview2"
   ],
+  "provides": {
+    "opens": [
+      "msteams"
+    ]
+  },
   "version_check": {
     "type": "json_api",
     "url": "https://config.teams.microsoft.com/config/v1/MicrosoftTeams/50_1.0.0.0?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds",
