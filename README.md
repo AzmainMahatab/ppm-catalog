@@ -33,6 +33,8 @@ repository's latest release.
 * **`provides` names what the application is mainly for**, not everything it can open. Of two applications
   that offer the same, the first by id answers: with `.pdf` in Firefox's entry, SumatraPDF would never
   get one.
+* **Links an application registers by itself need no entry**: VS Code does so with `vscode:` when it
+  starts. Only one that its installer would register, as with Zoom, has to be named.
 * **To withdraw an application, delete its file.** Who has it can still open and uninstall it, but
   no longer install or update it.
 
