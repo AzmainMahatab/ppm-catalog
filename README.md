@@ -26,7 +26,8 @@ repository's latest release.
 * **An update replaces the application's folder**, so its settings must be in the user profile.
   Portable editions often save beside the program; removing their marker file with
   `post_install.remove_files` usually turns that off.
-* **`target_dir` and `executable` never change.** ppm finds an installed application by them.
+* **`target_dir` and `executable` never change.** ppm finds an installed application by them. A
+  runtime that other applications use has no `executable`; ppm finds it by its folder.
 * **An entry that uses something new in ppm says so** with `"requires_ppm": "0.4.0"`. Older
   versions then show that application as needing that version, and the rest of the list as always.
 * **To withdraw an application, delete its file.** Who has it can still open and uninstall it, but
