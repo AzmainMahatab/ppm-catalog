@@ -2,11 +2,25 @@
   "name": "7-Zip",
   "description": "File archiver with a high compression ratio",
   "homepage": "https://www.7-zip.org",
+  "requires_ppm": "0.4.0",
   "target_dir": "7-Zip",
   "executable": "7zFM.exe",
   "supported_arch": [
     "x64"
   ],
+  "provides": {
+    "opens": [
+      ".7z",
+      ".zip",
+      ".rar",
+      ".tar",
+      ".gz",
+      ".tgz",
+      ".bz2",
+      ".xz",
+      ".zst"
+    ]
+  },
   "version_check": {
     "type": "github_release",
     "repo": "ip7z/7zip",

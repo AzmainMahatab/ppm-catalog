@@ -2,8 +2,14 @@
   "name": "GitHub CLI",
   "description": "GitHub from the command line",
   "homepage": "https://cli.github.com",
+  "requires_ppm": "0.4.0",
   "target_dir": "GitHubCLI",
   "executable": "bin/gh.exe",
+  "provides": {
+    "commands": {
+      "gh": "bin/gh.exe"
+    }
+  },
   "version_check": {
     "type": "github_release",
     "repo": "cli/cli",

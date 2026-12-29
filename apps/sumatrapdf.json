@@ -2,12 +2,24 @@
   "name": "SumatraPDF",
   "description": "Fast PDF, ePub and comic book reader",
   "homepage": "https://www.sumatrapdfreader.org",
+  "requires_ppm": "0.4.0",
   "target_dir": "SumatraPDF",
   "executable": "SumatraPDF.exe",
   "default_args": [
     "-appdata",
     "{home}/AppData/Local/SumatraPDF"
   ],
+  "provides": {
+    "opens": [
+      ".pdf",
+      ".epub",
+      ".mobi",
+      ".cbz",
+      ".cbr",
+      ".djvu",
+      ".xps"
+    ]
+  },
   "version_check": {
     "type": "regex_url",
     "url": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",

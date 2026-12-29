@@ -30,6 +30,9 @@ repository's latest release.
   runtime that other applications use has no `executable`; ppm finds it by its folder.
 * **An entry that uses something new in ppm says so** with `"requires_ppm": "0.4.0"`. Older
   versions then show that application as needing that version, and the rest of the list as always.
+* **`provides` names what the application is mainly for**, not everything it can open. Of two applications
+  that offer the same, the first by id answers: with `.pdf` in Firefox's entry, SumatraPDF would never
+  get one.
 * **To withdraw an application, delete its file.** Who has it can still open and uninstall it, but
   no longer install or update it.
 

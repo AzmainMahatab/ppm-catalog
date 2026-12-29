@@ -2,8 +2,19 @@
   "name": "PuTTY",
   "description": "SSH and Telnet client",
   "homepage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+  "requires_ppm": "0.4.0",
   "target_dir": "PuTTY",
   "executable": "PUTTY.EXE",
+  "provides": {
+    "commands": {
+      "putty": "PUTTY.EXE",
+      "plink": "PLINK.EXE",
+      "pscp": "PSCP.EXE",
+      "psftp": "PSFTP.EXE",
+      "puttygen": "PUTTYGEN.EXE",
+      "pageant": "PAGEANT.EXE"
+    }
+  },
   "version_check": {
     "type": "regex_url",
     "url": "https://the.earth.li/~sgtatham/putty/latest/w64/",

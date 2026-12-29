@@ -2,8 +2,30 @@
   "name": "VLC media player",
   "description": "Plays most video and audio formats",
   "homepage": "https://www.videolan.org/vlc/",
+  "requires_ppm": "0.4.0",
   "target_dir": "VLC",
   "executable": "vlc.exe",
+  "provides": {
+    "opens": [
+      ".mp4",
+      ".mkv",
+      ".avi",
+      ".mov",
+      ".webm",
+      ".wmv",
+      ".m4v",
+      ".mpg",
+      ".mpeg",
+      ".mp3",
+      ".flac",
+      ".ogg",
+      ".opus",
+      ".wav",
+      ".m4a",
+      ".aac",
+      ".wma"
+    ]
+  },
   "version_check": {
     "type": "regex_url",
     "url": "https://download.videolan.org/pub/videolan/vlc/last/",

@@ -2,8 +2,14 @@
   "name": "Paint.NET",
   "description": "Image and photo editor",
   "homepage": "https://www.getpaint.net",
+  "requires_ppm": "0.4.0",
   "target_dir": "Paint.NET",
   "executable": "paintdotnet.exe",
+  "provides": {
+    "opens": [
+      ".pdn"
+    ]
+  },
   "version_check": {
     "type": "github_release",
     "repo": "paintdotnet/release",
