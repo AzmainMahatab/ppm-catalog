@@ -2,8 +2,14 @@
   "name": "KeePassXC",
   "description": "Offline password manager",
   "homepage": "https://keepassxc.org",
+  "requires_ppm": "0.4.0",
   "target_dir": "KeePassXC",
   "executable": "KeePassXC.exe",
+  "provides": {
+    "opens": [
+      ".kdbx"
+    ]
+  },
   "version_check": {
     "type": "github_release",
     "repo": "keepassxreboot/keepassxc",

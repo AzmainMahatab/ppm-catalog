@@ -2,11 +2,20 @@
   "name": "Mozilla Firefox",
   "description": "Web browser from Mozilla",
   "homepage": "https://www.firefox.com",
+  "requires_ppm": "0.4.0",
   "target_dir": "Firefox",
   "executable": "firefox.exe",
   "env": {
     "ProgramData": "{home}\\ProgramData",
     "ALLUSERSPROFILE": "{home}\\ProgramData"
+  },
+  "provides": {
+    "opens": [
+      "http",
+      "https",
+      ".htm",
+      ".html"
+    ]
   },
   "version_check": {
     "type": "json_api",

@@ -2,8 +2,14 @@
   "name": "WinMerge",
   "description": "Compares and merges files and folders",
   "homepage": "https://winmerge.org",
+  "requires_ppm": "0.4.0",
   "target_dir": "WinMerge",
   "executable": "WinMergeU.exe",
+  "provides": {
+    "opens": [
+      ".winmerge"
+    ]
+  },
   "version_check": {
     "type": "github_release",
     "repo": "WinMerge/winmerge",

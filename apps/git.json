@@ -1,0 +1,30 @@
+{
+  "name": "Git",
+  "description": "Version control, with Git Bash and Git GUI",
+  "homepage": "https://gitforwindows.org",
+  "requires_ppm": "0.4.0",
+  "target_dir": "Git",
+  "executable": "git-bash.exe",
+  "default_args": [
+    "--cd-to-home"
+  ],
+  "provides": {
+    "commands": {
+      "git": "cmd/git.exe",
+      "git-gui": "cmd/git-gui.exe",
+      "gitk": "cmd/gitk.exe",
+      "scalar": "cmd/scalar.exe"
+    }
+  },
+  "version_check": {
+    "type": "github_release",
+    "repo": "git-for-windows/git",
+    "asset_pattern": {
+      "x64": "^PortableGit-[0-9.]+-64-bit\\.7z\\.exe$",
+      "arm64": "^PortableGit-[0-9.]+-arm64\\.7z\\.exe$"
+    }
+  },
+  "package": {
+    "type": "nsis_7z"
+  }
+}

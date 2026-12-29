@@ -2,8 +2,15 @@
   "name": "Notepad++",
   "description": "Source code and text editor",
   "homepage": "https://notepad-plus-plus.org",
+  "requires_ppm": "0.4.0",
   "target_dir": "Notepad++",
   "executable": "notepad++.exe",
+  "provides": {
+    "opens": [
+      ".txt",
+      ".log"
+    ]
+  },
   "version_check": {
     "type": "github_release",
     "repo": "notepad-plus-plus/notepad-plus-plus",

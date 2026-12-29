@@ -2,8 +2,14 @@
   "name": "PowerShell 7",
   "description": "Cross-platform shell and scripting language",
   "homepage": "https://github.com/PowerShell/PowerShell",
+  "requires_ppm": "0.4.0",
   "target_dir": "PowerShell",
   "executable": "pwsh.exe",
+  "provides": {
+    "commands": {
+      "pwsh": "pwsh.exe"
+    }
+  },
   "version_check": {
     "type": "github_release",
     "repo": "PowerShell/PowerShell",

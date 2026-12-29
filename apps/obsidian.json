@@ -2,8 +2,14 @@
   "name": "Obsidian",
   "description": "Markdown note-taking and knowledge base",
   "homepage": "https://obsidian.md",
+  "requires_ppm": "0.4.0",
   "target_dir": "Obsidian",
   "executable": "Obsidian.exe",
+  "provides": {
+    "opens": [
+      "obsidian"
+    ]
+  },
   "version_check": {
     "type": "github_release",
     "repo": "obsidianmd/obsidian-releases",
