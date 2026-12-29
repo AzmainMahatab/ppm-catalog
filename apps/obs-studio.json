@@ -1,0 +1,19 @@
+{
+  "name": "OBS Studio",
+  "description": "Video recording and live streaming",
+  "homepage": "https://obsproject.com",
+  "requires_ppm": "0.4.0",
+  "target_dir": "OBSStudio",
+  "executable": "bin/64bit/obs64.exe",
+  "default_args": [
+    "--disable-updater"
+  ],
+  "version_check": {
+    "type": "github_release",
+    "repo": "obsproject/obs-studio",
+    "asset_pattern": "-Windows-{arch}\\.zip$"
+  },
+  "package": {
+    "type": "zip"
+  }
+}
